@@ -1,0 +1,6 @@
+<h1>add trip</h1>
+{% load tailwind_filters %}
+<form action="" method="POST">
+  {% csrf_token %} {{form | crispy}}
+  <button type="submit">save</button>
+</form>

@@ -1,16 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <div>
-      <h1>my trips</h1>
+{% extends "trip/_base.html" %}
+<html>
+  {% block content %}
+  <section class="flex h-[560px] pt-3">
+    <div class="w-[20vw] bg-gray-400">
+      {% if user.is_authenticated %}
+      <p class="pt-3 pl-3 text-2xl">Hello : {{user.username}}</p>
+      <button class="text-2xl">
+        <a href="{% url 'trip-create' %}">add new trip +</a>
+      </button>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button
+          class="mt-[460px] ml-[10px] bg-white w-[100px] h-[50px] text-red-300"
+          type="submit"
+        >
+          Logout
+        </button>
+      </form>
+
+      {% else %}
+      <p>please login <a href="{% url 'login' %}">login</a></p>
+      {% endif %}
+    </div>
+    <div class="w-[80vw] bg-orange-300">
+      <h1 class="text-2xl pl-7 pt-3">myTrips</h1>
       {% for trip in trips %}
-      <li>{{trip.country}} | {{trip.city}}</li>
+      <li class="list-none pl-[50px]">{{trip.country}} | {{trip.city}}</li>
       {% endfor %}
     </div>
-  </body>
+  </section>
+  {% endblock content %}
 </html>

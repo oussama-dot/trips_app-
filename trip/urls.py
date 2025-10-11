@@ -1,5 +1,8 @@
 from django.urls import path
-from .views import ListView
+from .views import ListView , CreateTrip
 urlpatterns = [
-    path('',ListView , name = "home-view"),
+    path('dashboard/',ListView , name = "list-view"),
+    path('dashboard/trip/create/',CreateTrip.as_view(), name= "trip-create")
 ]
+
+
