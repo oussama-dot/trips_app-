@@ -1,0 +1,7 @@
+{% extends "trip/_base.html" %} {% block content %} {% for note in notes %}
+<li>
+  {{note.trip}} | {{note.name}} | {{note.description }} | {{note.type}} |
+  {{note.img.url}} | {{note.rating}}
+</li>
+
+{% endfor %} {% endblock content %}
