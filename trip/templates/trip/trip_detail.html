@@ -1,7 +1,41 @@
-{% extends "trip/_base.html" %} {% block content %} {% for note in notes %}
-<li>
-  {{note.trip}} | {{note.name}} | {{note.description }} | {{note.type}} |
-  {{note.img.url}} | {{note.rating}}
-</li>
+{% extends "trip/_base.html" %} {% block content %}
+<div class="max-w-5xl mx-auto p-6">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">
+    Notes for {{ object.city }}, {{ object.country }}
+  </h1>
 
-{% endfor %} {% endblock content %}
+  {% if notes %}
+  <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for note in notes %}
+    <li
+      class="bg-white shadow-md rounded-2xl p-4 border border-gray-100 hover:shadow-lg transition"
+    >
+      <!-- Image -->
+      {% if note.img %}
+      <img
+        src="{{ note.img.url }}"
+        alt="{{ note.name }}"
+        class="w-full h-40 object-cover rounded-xl mb-3"
+      />
+      {% endif %}
+
+      <!-- Note info -->
+      <h2 class="text-lg font-semibold text-gray-800">{{ note.name }}</h2>
+      <p class="text-sm text-gray-500 mb-2">{{ note.trip }}</p>
+
+      <p class="text-gray-600 text-sm mb-3">{{ note.description }}</p>
+
+      <div class="flex items-center justify-between">
+        <span class="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full">
+          {{ note.type }}
+        </span>
+        <span class="text-yellow-500 font-medium">⭐ {{ note.rating }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-gray-500 text-center mt-8">No notes yet for this trip.</p>
+  {% endif %}
+</div>
+{% endblock content %}
